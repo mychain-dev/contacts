@@ -1,9 +1,9 @@
 # Who belongs to this network?
 
-Run `bun run start` in the standalone checkout or use the following command from the platform root after `bun install`. The views in `ui/` adapt [network](https://github.com/aaronp/network/tree/24d0c173500ffec3a0165761885a14f5f51d92e3) to live contract rows. The parent relationship supplies each edge.
+Run `bun run start` in the standalone checkout or use the following command from the platform root after `bun install && make apps-install`. The views in `ui/` adapt [network](https://github.com/aaronp/network/tree/24d0c173500ffec3a0165761885a14f5f51d92e3) to live contract rows. The parent relationship supplies each edge.
 
 ```sh
-bun examples/contacts/serve.ts
+bun workspace/contacts/serve.ts
 ```
 
 Open [the demo](http://127.0.0.1:5193/). Select Alice, then her tablet. Switch between Network, List, Hierarchy and Tree to inspect the same selection. Add a person under Studio, move them to Design with Edit, then delete them. A fresh page starts a fresh in-memory EVM.
@@ -22,7 +22,7 @@ Open [the demo](http://127.0.0.1:5193/). Select Alice, then her tablet. Switch b
 | `http://localhost:5181/#chain=<id>` | Wallet-hosted chain over a MessagePort |
 | `https://node.example/chains/team` | Signed HTTP and a live field stream through a compatible wallet |
 
-Use `new URLSearchParams({ chainURI: uri })` to encode the inner URL, including the hash. The user supplies the wallet independently. The app checks the returned destination against the bookmark. A URI identifies a location. It grants no rights and does not pin a history or a specific contract. The wallet chooses the Network instance. The bundled simple wallet serves its own chains. For a remote service use a wallet that grants its HTTP chain, as in the [host fixture](../../scripts/contact-network.ts).
+Use `new URLSearchParams({ chainURI: uri })` to encode the inner URL, including the hash. The user supplies the wallet independently. The app checks the returned destination against the bookmark. A URI identifies a location. It grants no rights and does not pin a history or a specific contract. The wallet chooses the Network instance. The bundled simple wallet serves its own chains. For a remote service use a wallet that grants its HTTP chain, as in the [host fixture](https://github.com/aaronp/mychain.dev/blob/master/scripts/contact-network.ts).
 
 ## Bring a contact
 
@@ -60,13 +60,15 @@ directory.close()
 
 ## Verify
 
+Run from the MyChain platform checkout.
+
 ```sh
-bun --no-env-file test examples/contacts/network.test.ts
-bun --no-env-file test examples/contacts/network.e2e.test.ts
+bun --no-env-file test workspace/contacts/network.test.ts
+bun --no-env-file test workspace/contacts/network.e2e.test.ts
 bun --no-env-file test examples/simple-wallet/contact-network.e2e.test.ts
 bun --no-env-file test packages/d8a/test/pack.e2e.test.ts
 make e2e-bun
 make e2e-node
 ```
 
-The packaging test installs this project's declared dependencies in a fresh folder, typechecks, runs its domain tests and builds the browser assets. Both host suites run the same CRUD, field stream and active revocation assertions. The Worker runs locally. Regenerate the contract binding with `bun examples/contacts/generate.ts` after editing Solidity. Use `bun run --cwd examples/contacts build` for static files in `dist/`.
+The packaging test installs this project's declared dependencies in a fresh folder, typechecks, runs its domain tests and builds the browser assets. Both host suites run the same CRUD, field stream and active revocation assertions. The Worker runs locally. Regenerate the contract binding with `bun workspace/contacts/generate.ts` after editing Solidity. Use `bun run --cwd workspace/contacts build` for static files in `dist/`.

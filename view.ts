@@ -1,4 +1,4 @@
-// d8a contacts list --json | bun examples/contacts/view.ts > contacts.html
+// d8a contacts list --json | bun view.ts > contacts.html
 // Generate an offline page. No signer, source URL or connection to a node in the browser.
 import { join } from 'node:path'
 import { book, displayBook } from './pod'

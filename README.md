@@ -7,7 +7,7 @@ shares only its chosen name and profile address.
 
 ## Try Contacts locally
 
-Run from the repository root with Bun 1.3.13. Use a fresh directory for
+From the MyChain platform checkout, run `make apps-install` with Bun 1.3.13. Use a fresh directory for
 each scenario. The optional last argument is Alice's port. Bob uses the next
 one. Keep Alice's port stable across restarts.
 
@@ -31,7 +31,7 @@ contacts list
 contacts follow mum http://127.0.0.1:8790/u/alice
 contacts get mum
 contacts sync mum
-contacts list --json | bun "$repo/examples/contacts/view.ts" > contacts.html
+contacts list --json | bun "$repo/workspace/contacts/view.ts" > contacts.html
 ```
 
 Open contacts.html locally. This offline snapshot includes only labels and
@@ -59,7 +59,7 @@ addresses are included in the HTML snapshot.
 
 ## Nano host
 
-`bun run --cwd examples/contacts build` emits dist/nano.json and module.js.
+`bun run build` emits dist/nano.json and module.js.
 The host provides nano-core and typebox via its import map. The deployment
 starts empty. An authorised host calls `displayBook(client, reader)` from
 pod.ts with a client for the book pod and the result of `Contacts.read(chain)`.
