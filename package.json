@@ -3,12 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun site.ts && bun reference.ts build",
-    "test": "bun test ./pod.test.ts",
+    "build": "bun serve.ts build && bun reference.ts build",
+    "start": "bun serve.ts",
+    "generate": "bun generate.ts",
+    "styles": "tailwindcss -i ui/index.css -o dist/contacts.css --minify",
+    "test": "bun test ./pod.test.ts && bun test ./network.test.ts && bun test ./ui/graph.test.ts",
     "dev": "bun run build && bun reference.ts serve"
   },
   "devDependencies": {
+    "@mychain/dapp": "0.6.0",
     "playwright": "1.65.1",
+    "@mychain/daisy": "0.6.0",
+    "typescript": "~5.9.3",
+    "@types/bun": "^1.4.4",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "tailwindcss": "^4.1.14",
+    "@tailwindcss/cli": "^4.1.14",
     "@pritzlaff/nano-app": "0.7.1"
   },
   "dependencies": {
@@ -16,12 +27,20 @@
     "viem": "^2.58.1",
     "@mychain/contacts": "0.6.0",
     "@pritzlaff/nano-core": "0.7.1",
-    "typebox": "1.4.9"
+    "typebox": "1.4.9",
+    "@mychain/compile": "0.6.0",
+    "solc": "0.8.38",
+    "@mychain/browser": "0.6.0",
+    "@mychain/store": "0.6.0",
+    "revm-wasm": "0.3.1",
+    "sql.js": "^1.17.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
   "repository": "https://github.com/mychain-dev/contacts",
   "version": "0.1.0",
   "mychainVersion": "0.6.0",
   "nanoModule": "contacts",
-  "description": "Follow profiles across chains. Share a searchable address book offline while keeping source URLs private.",
+  "description": "Explore contacts, groups and devices in a network, list, hierarchy or tree. Save changes on a MyChain chain.",
   "homepage": "https://mychain-dev.github.io/contacts/"
 }

@@ -19,7 +19,6 @@ export const book = Nano.create('contacts.Book')
     return null
   })
   .action('list', entries, ({ state }) => state.rows)
-export const app = Nano.app('contacts').use({ book })
 export type BookClient = Interface.Type<typeof book.interface>
 
 export async function displayBook(client: BookClient, reader: Pick<Awaited<ReturnType<typeof Contacts.read>>, 'list'>) {

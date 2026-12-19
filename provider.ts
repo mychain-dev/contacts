@@ -1,1 +1,2 @@
-export { app } from './pod'
+import { compose } from './pods'
+export const app = compose()

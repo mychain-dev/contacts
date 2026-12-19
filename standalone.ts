@@ -1,5 +1,5 @@
-import './module'
-import { app } from './pod'
+import './book-view'
+import { app } from './provider'
 
 const client = await app.deploy()
 const rows = JSON.parse(document.querySelector('#rows')!.textContent!)

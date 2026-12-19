@@ -1,4 +1,11 @@
-# Try Contacts locally
+# Contacts
+
+Run `bun run start` here for the [interactive network](NETWORK.md). The four
+views share one contract-backed selection. The book pod and CLI below
+provide the private address book. Importing a contact into the network
+shares only its chosen name and profile address.
+
+## Try Contacts locally
 
 Run from the repository root with Bun 1.3.13. Use a fresh directory for
 each scenario. The optional last argument is Alice's port. Bob uses the next

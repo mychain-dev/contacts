@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacts · Network</title>
+<style>
+[hidden]{display:none!important}h2{overflow-wrap:anywhere}a{color:#155943}*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#172e2b;font:15px/1.5 system-ui}
+main{max-width:1180px;margin:auto;padding:32px 4vw}header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:34px;letter-spacing:-1.5px;margin:0}h2{margin:0;font-size:19px}
+button,input,select{font:inherit;padding:9px 13px;border:1px solid #ccd8d2;border-radius:9px;background:white;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover,button[aria-pressed=true]{background:#def1e8;border-color:#589885}
+.primary{background:#155943;color:white;border-color:#155943}.primary:hover{background:#253f3a}
+#status,small,footer{font-size:13px;color:#536b63;overflow-wrap:anywhere}#status{margin:4px 0 18px}
+mychain-contact-graph{display:block;height:clamp(440px,72vh,950px);margin:16px 0;border:1px solid #d9e1dc;border-radius:16px;overflow:hidden}
+dialog{border:1px solid #ccd8d2;border-radius:18px;max-width:min(420px,95vw);padding:24px;color:inherit}dialog::backdrop{background:#122a2966}
+label{display:grid;gap:4px;margin:14px 0}form input,select{width:100%}#error{color:#a42a1e}footer{margin-top:22px}
+</style></head><body><main>
+<header><h1>Contacts</h1><nav><a id="mode"></a><button id="switch">Disconnect</button><button id="add" class="primary">+ Add entity</button></nav></header>
+<p id="status" role="status">Opening…</p>
+<nav id="connect" hidden><input type="url" id="wallet" placeholder="Trusted wallet URL" aria-label="Wallet URL"><button id="open" class="primary">Connect wallet</button></nav>
+<p id="error" role="alert"></p>
+<mychain-contact-graph></mychain-contact-graph>
+<footer><button id="save">Save offline copy</button><button id="load">Open offline</button><button id="forget">Forget copy</button>One encrypted copy per chain on this device.</footer>
+<dialog><form><h2>Entity</h2>
+<details id="import"><summary>Choose from Contacts JSON</summary>
+<label>Local address book<input id="book" type="file" accept="application/json"></label>
+<label>Contact<select id="contact"></select></label>
+<small>Saving shares the name and replica address with network readers. The source URL stays private.</small></details>
+<label>Name<input name="title" required maxlength="96"></label>
+<label>Type<select name="kind"><option>person</option><option>group</option><option>device</option></select></label>
+<label>Parent<select name="parent"></select></label>
+<label>Contacts profile address (optional)<input name="profile" pattern="0x[0-9a-fA-F]{40}"></label>
+<div class="row"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save entity</button></div>
+</form></dialog>
+<dialog id="password"><form><h2>Offline copy</h2><label>Passphrase<input type="password" required minlength="10" autocomplete="off"></label><div class="row"><button type="button">Cancel</button><button class="primary">Continue</button></div></form></dialog>
+</main><script type="module" src="./main.js"></script></body></html>

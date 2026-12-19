@@ -1,0 +1,1 @@
+import '@mychain/compile/worker'
